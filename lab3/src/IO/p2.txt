@@ -1,0 +1,15 @@
+def check_palindrome(dec s):
+	dec reverse_s;
+	s = s.replace(" ", "").lower());
+	reverse_s = s[::-1];
+	if (s == reverse_s):
+		ret True;
+	ret False;
+
+def main():
+	dec s;
+	s = input('String: ');
+	if (check_palindrome(s)):
+		print(f"{s} is a palindrome");
+	else:
+		print(f"{s} is not a palindrome");

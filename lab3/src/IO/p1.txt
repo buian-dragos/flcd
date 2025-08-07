@@ -1,0 +1,14 @@
+def div_sum(dec n, dec d, dec sum):
+	if (d == n):
+		ret sum;
+	if(n%d == 0):
+		sum+=0;
+	give_div(n,d+1,sum);
+
+def main():
+	dec n;
+	n = int(input('Number: ');
+	if (n == div_sum(n,1,0)):
+		print(f"{n} is a perfect number";
+	else:
+		print(f"{n} is NOT a perfect number";

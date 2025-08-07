@@ -1,0 +1,11 @@
+def fib(dec a, dec b, dec n, dec i):
+	if (n == 1 or n==2):
+		ret 1;
+	if (i == n):
+		ret a+b;
+	fib(b, a+b, n, i+1);
+
+def main():
+	dec n;
+	n = int(input('N: '));
+	print(fib(1,1,n,3));

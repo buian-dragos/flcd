@@ -1,0 +1,54 @@
+%{
+#include "y.tab.h"
+%}
+
+DIGIT       [0-9]
+LETTER      [a-zA-Z]
+IDENTIFIER  {LETTER}({LETTER}|{DIGIT})*
+CONSTANT    {DIGIT}+
+CHAR        \'({LETTER}|{DIGIT})\'
+STRING      \"({LETTER}|{DIGIT})*\"
+
+%%
+"+"         return PLUS;
+"-"         return MINUS;
+"*"         return MULT;
+"/"         return DIV;
+":="        return ASSIGN;
+"<"         return LT;
+"<="        return LE;
+"="         return EQ;
+">="        return GE;
+
+"("         return LPAREN;
+")"         return RPAREN;
+"{"         return LBRACE;
+"}"         return RBRACE;
+"["         return LBRACK;
+"]"         return RBRACK;
+";"         return SEMICOLON;
+","         return COMMA;
+
+"dec"       return DEC;
+"ret"       return RET;
+"main"      return MAIN;
+"print"     return PRINT;
+"input"     return INPUT;
+"if"        return IF;
+"else"      return ELSE;
+"def"       return DEF;
+"loop"      return LOOP;
+"vector"    return VECTOR;
+
+{IDENTIFIER}    return IDENTIFIER;
+{CONSTANT}      return CONSTANT;
+{CHAR}          return CHAR;
+{STRING}        return STRING;
+
+[ \t\n]+    /* Ignore whitespace */
+.           return yytext[0]; /* Catch any unrecognized character */
+%%
+
+int yywrap() {
+    return 1;
+}

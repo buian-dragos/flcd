@@ -1,0 +1,7 @@
+index    Info       Parent    Right sibling
+1        A          0        0       
+2        A -> a     1        0       
+3        S          0        0       
+4        S -> A c   3        5       
+5        S -> b     3        6       
+6        S -> ε     3        0       

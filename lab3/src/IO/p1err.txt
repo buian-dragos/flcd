@@ -1,0 +1,14 @@
+def div_sum(dec n, dec d, dec sum):
+	dec i;
+	for i in range(n):		//error: Keyword 'for' doesn't exist
+		if n%d == 0:	
+			sum += d	//error: ';' at end of line missing
+	return sum;			//error: it should be 'ret' not 'return'
+
+def main():
+	n = int(input('Number: ');	//error; 'n' not declared
+	dec t = 021;                //error: integer can't start with 0
+	if (n == div_sum(n,1,0)):
+		print(f"{n} is a perfect number";
+	else:
+		print(f"{n} is NOT a perfect number";

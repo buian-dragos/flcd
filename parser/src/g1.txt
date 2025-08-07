@@ -1,0 +1,6 @@
+Non-terminals: S, A
+Terminals: a, b, c
+Start-symbol: S
+Productions:
+S -> A c | b
+A -> a | ε

@@ -1,0 +1,23 @@
+Non-terminals: Program, StmtList, Stmt, DeclStmt, AssignStmt, Expression, Term, Factor, IOStmt, IfStmt, Condition, Relation, LoopStmt, FuncStmt, ParamList, Param, RetStmt, VectorConst, Value
+Terminals: def, main, (, ), {, }, ;, dec, IDENTIFIER, =, input, print, if, else, loop, ret, [, ], ,, +, -, *, /, CONSTANT, <, <=, =, >=, >, !=
+Start: Program
+Productions:
+Program -> def main ( ) { StmtList }
+StmtList -> Stmt ; StmtList | Stmt
+Stmt -> DeclStmt | AssignStmt | IOStmt | IfStmt | LoopStmt | FuncStmt | RetStmt
+DeclStmt -> dec IDENTIFIER ; | dec IDENTIFIER [ ] ;
+AssignStmt -> IDENTIFIER = Expression ;
+Expression -> Term | Term + Term | Term - Term | Term * Term | Term / Term
+Term -> Factor | ( Expression ) | IDENTIFIER | CONSTANT
+Factor -> IDENTIFIER | CONSTANT | ( Expression )
+IOStmt -> input ( ) ; | print ( Expression ) ;
+IfStmt -> if ( Condition ) { StmtList } | if ( Condition ) { StmtList } else { StmtList }
+Condition -> Expression Relation Expression
+Relation -> < | <= | = | >= | > | !=
+LoopStmt -> loop ( Condition ) { StmtList }
+FuncStmt -> def IDENTIFIER ( ParamList ) { StmtList }
+ParamList -> Param , ParamList | Param
+Param -> dec IDENTIFIER
+RetStmt -> ret Expression ;
+VectorConst -> [ Value , Value ]
+Value -> CONSTANT
